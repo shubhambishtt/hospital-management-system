@@ -1,0 +1,76 @@
+.dashboard-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 4rem 3rem;
+    border-radius: 30px;
+    margin-bottom: 4rem;
+    box-shadow: 0 15px 35px rgba(42, 127, 255, 0.25);
+}
+
+.banner-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.menu-card {
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    transition: 0.4s;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.menu-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+.menu-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.menu-card p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.menu-card.emergency {
+    border: 2px solid rgba(220, 53, 69, 0.1);
+}
+
+.menu-card.emergency .card-icon {
+    color: var(--danger-color);
+}
+
+@media (max-width: 768px) {
+    .banner-content h1 { font-size: 2rem; }
+}

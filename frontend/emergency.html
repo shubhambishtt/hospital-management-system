@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="emergency.css">
+</head>
+<body>
+
+<section class="emergency-overlay">
+    <div class="emergency-card premium-card">
+        <div class="icon-pulse">
+            <i class="fa-solid fa-truck-medical"></i>
+        </div>
+        <h1>Emergency SOS</h1>
+        <p>Immediate medical assistance is just a click away.</p>
+        
+        <div id="sosContainer">
+            <button id="sosBtn" class="sos-button">
+                <span class="btn-text">PRESS FOR SOS</span>
+                <span class="btn-subtext">Hold 2 Seconds</span>
+            </button>
+        </div>
+
+        <div id="dispatchInfo" class="hidden">
+            <div class="dispatch-loader"></div>
+            <h2 id="statusTitle">Dispatching Ambulance...</h2>
+            <p id="statusDesc">Location identified. ETA: 8 minutes.</p>
+            <button class="premium-btn cancel-sos" onclick="cancelSOS()">Cancel Emergency</button>
+        </div>
+
+        <div class="manual-contact">
+            <p>Or Call Directly:</p>
+            <a href="tel:102" class="emergency-number"><i class="fa-solid fa-phone-volume"></i> 102 (Ambulance)</a>
+            <a href="tel:011-2345678" class="emergency-number"><i class="fa-solid fa-phone"></i> 011-2345678 (ER Deck)</a>
+        </div>
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    let sosTimeout;
+    const sosBtn = document.getElementById('sosBtn');
+    const sosContainer = document.getElementById('sosContainer');
+    const dispatchInfo = document.getElementById('dispatchInfo');
+
+    sosBtn.addEventListener('mousedown', startPress);
+    sosBtn.addEventListener('touchstart', startPress);
+    sosBtn.addEventListener('mouseup', endPress);
+    sosBtn.addEventListener('mouseleave', endPress);
+    sosBtn.addEventListener('touchend', endPress);
+
+    function startPress(e) {
+        if (e.type === 'touchstart') e.preventDefault();
+        sosBtn.classList.add('pressing');
+        sosTimeout = setTimeout(triggerSOS, 2000);
+    }
+
+    function endPress() {
+        sosBtn.classList.remove('pressing');
+        clearTimeout(sosTimeout);
+    }
+
+    async function triggerSOS() {
+        sosContainer.classList.add('hidden');
+        dispatchInfo.classList.remove('hidden');
+        
+        const currentUser = localStorage.getItem("currentUser") || "Guest";
+        const emergencyData = {
+            user: currentUser,
+            timestamp: new Date().toISOString(),
+            type: "SOS Button Pressed"
+        };
+
+        try {
+            await fetch(`${CONFIG.NODE_URL}/api/sos`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(emergencyData)
+            });
+        } catch (e) {
+            console.error("SOS log failed, but dispatch simulated.");
+        }
+    }
+
+    function cancelSOS() {
+        if(confirm("Are you sure you want to cancel the emergency?")) {
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>

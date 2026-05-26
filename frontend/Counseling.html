@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counseling - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="Counseling.css">
+</head>
+<body>
+
+<section class="counseling">
+    <div class="header-banner">
+        <h2>Counseling & Mental Health</h2>
+        <p>Your mental well-being is as important as your physical health. Find support here.</p>
+    </div>
+
+    <div class="counseling-container">
+
+        <div class="card premium-card">
+            <i class="fa-solid fa-brain"></i>
+            <h3>Stress Management</h3>
+            <p>Learn techniques to handle stress and improve your daily quality of life.</p>
+            <button class="premium-btn" onclick="bookCounseling('Stress Management')">Book Session</button>
+        </div>
+
+        <div class="card premium-card">
+            <i class="fa-solid fa-cloud-rain"></i>
+            <h3>Depression Support</h3>
+            <p>Professional help to overcome persistent sadness and emotional struggles.</p>
+            <button class="premium-btn" onclick="bookCounseling('Depression Support')">Book Session</button>
+        </div>
+
+        <div class="card premium-card">
+            <i class="fa-solid fa-wind"></i>
+            <h3>Anxiety Counseling</h3>
+            <p>Guided support to manage anxiety and regain your daily confidence.</p>
+            <button class="premium-btn" onclick="bookCounseling('Anxiety Counseling')">Book Session</button>
+        </div>
+
+        <div class="card premium-card">
+            <i class="fa-solid fa-people-roof"></i>
+            <h3>Family Counseling</h3>
+            <p>Strengthen relationships and resolve internal family conflicts effectively.</p>
+            <button class="premium-btn" onclick="bookCounseling('Family Counseling')">Book Session</button>
+        </div>
+
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    function bookCounseling(sessionType) {
+        window.location.href = `appointments.html?service=${encodeURIComponent(sessionType)}&dept=Counseling`;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+# QUICK START GUIDE
+
+## Your Website is READY! 
+
+### Access Now:
+```
+http://localhost:3000/index.html
+```
+
+## Services Running ✓
+
+| Service | Status | Port | URL |
+|---------|--------|------|-----|
+| Frontend | ✓ Running | 3000 | http://localhost:3000 |
+| Node Backend | ✓ Running | 5000 | http://localhost:5000 |
+| Spring Boot API | ⚠ Java 26 Issue | 8080 | - |
+
+## All Frontend Features Work
+
+✓ Homepage
+✓ Contact Us Form  
+✓ Appointments Viewing
+✓ Emergency Services
+✓ Health Packages
+✓ Our Doctors
+✓ Testimonials
+
+## To Run Next Time
+
+### Option 1 - Click the Batch File:
+```bash
+Double-click: RUN_ALL_SERVICES.bat
+```
+
+### Option 2 - Use PowerShell:
+```powershell
+.\RUN_ALL_SERVICES.ps1
+```
+
+### Option 3 - Manual Commands:
+
+**Terminal 1:**
+```cmd
+cd frontend
+npx -y http-server . -p 3000
+```
+
+**Terminal 2:**
+```cmd
+cd node-service
+node server.js
+```
+
+**Terminal 3 (Optional - Backend):**
+```cmd
+cd backend
+set JAVA_HOME=C:\Program Files\Java\jdk-26
+mvnw spring-boot:run
+```
+
+## Backend Java Issue (Optional Fix)
+
+The backend is configured to run with the installed JDK path. If you see a `JAVA_HOME` error, use the actual installed path instead of `jdk-21`:
+
+```cmd
+set JAVA_HOME=C:\Program Files\Java\jdk-26
+mvnw spring-boot:run
+```
+
+If Java 26 still fails, install JDK 21 and set `JAVA_HOME` to that installation.
+
+## What's Fixed in Your Code
+
+✓ WebConfig.java - Proper CORS configuration
+✓ AppointmentController - Error handling & endpoints
+✓ AuthController - Input validation & responses
+✓ PatientRepository - New findByEmail() method
+✓ application.properties - File-based H2 database
+✓ pom.xml - Java 21 compatibility settings
+✓ Database directory created at ./data/
+
+## Database Admin Access
+
+Once backend is running:
+- **URL**: http://localhost:8080/h2-console
+- **JDBC URL**: jdbc:h2:file:./data/testdb
+- **Username**: sa
+- **Password**: (blank)
+- **Admin Account**: admin@graphicare.com / admin123
+
+## Support Files Created
+
+- `README.md` - Complete documentation
+- `RUN_ALL_SERVICES.bat` - Batch startup script
+- `RUN_ALL_SERVICES.ps1` - PowerShell startup script
+
+---
+
+**Enjoy your Hospital Management System!** 🏥

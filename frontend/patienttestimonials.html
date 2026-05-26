@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Testimonials - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="patienttestimonials.css">
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<header class="nav-header">
+    <a href="maininterface.html"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+</header>
+
+<section class="testimonials">
+    <div class="header-content">
+        <h1>What Our Patients Say</h1>
+        <p>Real stories from people who trusted us with their health.</p>
+    </div>
+
+    <div id="testimonialsList" class="wrapper">
+        <div class="loader">Loading testimonials...</div>
+    </div>
+</section>
+
+<section class="comment-section">
+    <div class="comment-card">
+        <div class="comment-header">
+            <h2>Share Your Experience</h2>
+            <p>Leave a review and help future patients know what to do and what to avoid.</p>
+        </div>
+        <form id="testimonialForm">
+            <div class="form-row">
+                <label for="patientName">Name</label>
+                <input type="text" id="patientName" placeholder="Your name" required>
+            </div>
+            <div class="form-row">
+                <label for="patientEmail">Email</label>
+                <input type="email" id="patientEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="form-row">
+                <label for="patientComment">Comment</label>
+                <textarea id="patientComment" placeholder="Tell us about your visit" rows="5" required></textarea>
+            </div>
+            <button type="submit">Submit Testimonial</button>
+            <p id="commentMessage" class="comment-message"></p>
+        </form>
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    async function fetchReviews() {
+        try {
+            const response = await fetch(`${CONFIG.NODE_URL}/api/reviews`);
+            if (response.ok) {
+                const reviews = await response.json();
+                renderReviews(reviews);
+            }
+        } catch (error) {
+            console.error("Error fetching reviews:", error);
+            document.getElementById('testimonialsList').innerHTML = '<p class="error">Unable to load testimonials.</p>';
+        }
+    }
+
+    function renderReviews(reviews) {
+        const list = document.getElementById('testimonialsList');
+        
+        // Static starter reviews
+        const staticReviews = [
+            { email: "user1@example.com", rating: 5, comment: "Amazing treatment! The staff was supportive and the doctor explained everything very clearly.", createdAt: "2026-03-01" },
+            { email: "user2@example.com", rating: 4, comment: "Very clean hospital and quick service. I felt safe and comfortable during my visit.", createdAt: "2026-03-05" }
+        ];
+
+        const normalizedReviews = reviews.map(rev => ({
+            email: rev.email || `${(rev.name || 'patient').replace(/\s+/g, '').toLowerCase()}@example.com`,
+            rating: rev.rating || 4,
+            comment: rev.comment || rev.message || 'Thank you for the care and support.',
+            createdAt: rev.createdAt || rev.timestamp || new Date().toISOString()
+        }));
+
+        const allReviews = [...staticReviews, ...normalizedReviews];
+
+        list.innerHTML = allReviews.map((rev, index) => {
+            const tips = createPatientTips(rev);
+            return `
+            <div class="testimonial" style="animation-delay: ${index * 0.1}s">
+                <div class="rating">
+                    ${'⭐'.repeat(rev.rating)}
+                </div>
+                <p class="message">“${rev.comment}”</p>
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=${rev.email.split('@')[0]}&background=random">
+                    <div>
+                        <h4>${rev.email.split('@')[0]}</h4>
+                        <span>Verified Patient</span>
+                    </div>
+                </div>
+                <div class="patient-tips">
+                    <div class="tip-block do-block">
+                        <h5>Do</h5>
+                        <ul>
+                            ${tips.doList.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tip-block dont-block">
+                        <h5>Don't</h5>
+                        <ul>
+                            ${tips.dontList.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `;
+        }).join('');
+    }
+
+    function createPatientTips(rev) {
+        const text = (rev.comment || '').toLowerCase();
+        const doList = [];
+        const dontList = [];
+
+        if (text.includes('clean') || text.includes('comfortable')) {
+            doList.push('Bring your medical history and ID.');
+            dontList.push('Don’t skip asking about hospital hygiene.');
+        }
+        if (text.includes('supportive') || text.includes('staff')) {
+            doList.push('Ask questions when you are unsure.');
+            dontList.push('Don’t hold back your concerns.');
+        }
+        if (text.includes('quick') || text.includes('fast')) {
+            doList.push('Arrive a little early for paperwork.');
+            dontList.push('Don’t wait until the last minute.');
+        }
+        if (text.includes('treatment') || text.includes('doctor')) {
+            doList.push('Follow your doctor’s aftercare advice.');
+            dontList.push('Don’t ignore follow-up instructions.');
+        }
+        if (!doList.length) {
+            doList.push('Keep a list of questions for your doctor.');
+        }
+        if (!dontList.length) {
+            dontList.push('Don’t ignore any symptoms after discharge.');
+        }
+
+        return { doList, dontList };
+    }
+
+    document.getElementById('testimonialForm')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById('patientName').value.trim();
+        const email = document.getElementById('patientEmail').value.trim();
+        const comment = document.getElementById('patientComment').value.trim();
+        const messageEl = document.getElementById('commentMessage');
+
+        if (!name || !email || !comment) {
+            messageEl.textContent = 'Please fill in all fields before submitting.';
+            messageEl.className = 'comment-message error';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${CONFIG.NODE_URL}/api/contact`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    subject: 'Patient Testimonial',
+                    message: comment
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to submit your comment.');
+            }
+
+            messageEl.textContent = 'Thank you! Your comment was submitted successfully.';
+            messageEl.className = 'comment-message success';
+            document.getElementById('testimonialForm').reset();
+            fetchReviews();
+        } catch (error) {
+            console.error(error);
+            messageEl.textContent = 'Unable to submit your comment right now. Please try again later.';
+            messageEl.className = 'comment-message error';
+        }
+    });
+
+    fetchReviews();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Packages - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="HealthCheckupPackages.css">
+</head>
+<body>
+
+<section class="packages">
+    <div class="header-banner">
+        <h2>Health Checkup Packages</h2>
+        <p>Choose the best preventive care for you and your family.</p>
+    </div>
+
+    <div class="package-container">
+
+        <div class="package-card premium-card">
+            <div class="badge">Essential</div>
+            <h3>Basic Checkup</h3>
+            <p class="price">₹999</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Blood Test</li>
+                <li><i class="fa-solid fa-check"></i> Blood Pressure</li>
+                <li><i class="fa-solid fa-check"></i> General Consultation</li>
+            </ul>
+            <button class="premium-btn" onclick="bookPackage('Basic Checkup')">Book Now</button>
+        </div>
+
+        <div class="package-card premium-card popular">
+            <div class="badge">Most Popular</div>
+            <h3>Standard Checkup</h3>
+            <p class="price">₹1,999</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Everything in Basic</li>
+                <li><i class="fa-solid fa-check"></i> ECG Screening</li>
+                <li><i class="fa-solid fa-check"></i> Diabetes Test</li>
+                <li><i class="fa-solid fa-check"></i> Doctor Consultation</li>
+            </ul>
+            <button class="premium-btn" onclick="bookPackage('Standard Checkup')">Book Now</button>
+        </div>
+
+        <div class="package-card premium-card">
+            <div class="badge">Comprehensive</div>
+            <h3>Premium Checkup</h3>
+            <p class="price">₹3,999</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Full Body Checkup</li>
+                <li><i class="fa-solid fa-check"></i> X-Ray (Chest)</li>
+                <li><i class="fa-solid fa-check"></i> Heart Screening</li>
+                <li><i class="fa-solid fa-check"></i> Specialist Consultation</li>
+            </ul>
+            <button class="premium-btn" onclick="bookPackage('Premium Checkup')">Book Now</button>
+        </div>
+
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    function bookPackage(packageName) {
+        window.location.href = `appointments.html?package=${encodeURIComponent(packageName)}`;
+    }
+</script>
+
+</body>
+</html>

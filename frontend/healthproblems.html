@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Problem Guide - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="healthproblems.css">
+</head>
+<body>
+
+<section class="health-hero">
+    <div class="hero-content">
+        <h1>Health Problem Guide</h1>
+        <p>Choose a health concern below to see the recommended Do's, Don'ts, and diet guidance.</p>
+    </div>
+</section>
+
+<section class="health-selector-section">
+    <div class="health-selector-card">
+        <h2>Select a health problem</h2>
+        <div class="selector-row">
+            <label for="problemSelect">Health concern</label>
+            <select id="problemSelect" aria-label="Choose health problem">
+                <option value="diabetes">Diabetes</option>
+                <option value="hypertension">Hypertension</option>
+                <option value="asthma">Asthma</option>
+                <option value="heart">Heart Disease</option>
+                <option value="arthritis">Arthritis</option>
+                <option value="digestion">Digestive Issues</option>
+            </select>
+        </div>
+        <div class="health-cards" id="problemCards"></div>
+    </div>
+
+    <div id="problemDetails" class="problem-details">
+        <div class="detail-header">
+            <h2 id="problemTitle">Diabetes</h2>
+            <p id="problemDescription">Managing diabetes begins with steady blood sugar control, balanced meals, and strong communication with your care team.</p>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-block do-block">
+                <h3>Do</h3>
+                <ul id="doList"></ul>
+            </div>
+            <div class="detail-block dont-block">
+                <h3>Don't</h3>
+                <ul id="dontList"></ul>
+            </div>
+            <div class="detail-block diet-block">
+                <h3>Diet Guidance</h3>
+                <ul id="dietList"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    const problems = {
+        diabetes: {
+            title: 'Diabetes',
+            description: 'Managing diabetes begins with steady blood sugar control, balanced meals, and strong communication with your care team.',
+            doList: [
+                'Monitor blood sugar levels regularly.',
+                'Take medication and insulin as prescribed.',
+                'Choose whole grains and lean protein.',
+                'Stay active with regular low-impact exercise.'
+            ],
+            dontList: [
+                'Don’t skip meals or delay medication.',
+                'Avoid sugary drinks and processed sweets.',
+                'Don’t ignore sudden changes in vision or energy.',
+                'Avoid fad diets without consulting your doctor.'
+            ],
+            dietList: [
+                'Eat plenty of vegetables and fiber-rich foods.',
+                'Choose fruits with a low glycemic index.',
+                'Prefer healthy fats like nuts and olive oil.',
+                'Limit white bread, pasta, and sweet snacks.'
+            ]
+        },
+        hypertension: {
+            title: 'Hypertension',
+            description: 'Control blood pressure with good salt habits, regular movement, and stress-reducing routines.',
+            doList: [
+                'Monitor your blood pressure at home.',
+                'Practice relaxation and stress management.',
+                'Take prescribed medications consistently.',
+                'Exercise moderately most days of the week.'
+            ],
+            dontList: [
+                'Don’t eat too much salt or salty packaged foods.',
+                'Avoid excessive caffeine and alcohol.',
+                'Don’t skip medical appointments or tests.',
+                'Avoid smoking and secondhand smoke.'
+            ],
+            dietList: [
+                'Choose fresh fruits and vegetables daily.',
+                'Use herbs and spices instead of salt.',
+                'Select lean protein and whole grains.',
+                'Stay hydrated with water and herbal teas.'
+            ]
+        },
+        asthma: {
+            title: 'Asthma',
+            description: 'Keep asthma under control by avoiding triggers, following your inhaler plan, and staying active safely.',
+            doList: [
+                'Carry your inhaler and rescue medication.',
+                'Track symptoms and trigger exposures.',
+                'Maintain a clean indoor environment.',
+                'Work with your doctor to adjust your asthma plan.'
+            ],
+            dontList: [
+                'Don’t ignore wheezing, coughing, or chest tightness.',
+                'Avoid smoke, dust, strong fumes, and pollen when possible.',
+                'Don’t stop controller medicine without advice.',
+                'Avoid high-intensity exercise without warm-up and inhaler ready.'
+            ],
+            dietList: [
+                'Focus on anti-inflammatory foods like berries and leafy greens.',
+                'Include omega-3 rich fish and nuts.',
+                'Limit processed foods and additives.',
+                'Stay hydrated to keep airways comfortable.'
+            ]
+        },
+        heart: {
+            title: 'Heart Disease',
+            description: 'Support heart health with a balanced diet, regular activity, and careful management of risk factors.',
+            doList: [
+                'Track cholesterol, blood pressure, and weight.',
+                'Choose physical activity that feels good for your heart.',
+                'Follow your doctor’s medication plan.',
+                'Manage stress through relaxation and sleep.'
+            ],
+            dontList: [
+                'Don’t eat too much saturated or trans fat.',
+                'Avoid rush meals and eating late at night.',
+                'Don’t ignore signs like chest pain or unusual fatigue.',
+                'Avoid smoking and limit alcohol intake.'
+            ],
+            dietList: [
+                'Choose oats, brown rice, and whole grains.',
+                'Eat plenty of vegetables, beans, and lean proteins.',
+                'Use healthy oils like olive oil and avocado.',
+                'Limit salt, sugary drinks, and fried foods.'
+            ]
+        },
+        arthritis: {
+            title: 'Arthritis',
+            description: 'Ease joint discomfort with gentle movement, good posture, and foods that reduce inflammation.',
+            doList: [
+                'Keep joints moving with gentle stretching.',
+                'Use heat or cold therapy when needed.',
+                'Protect joints during daily tasks.',
+                'Work with a physiotherapist for safe activity.'
+            ],
+            dontList: [
+                'Don’t stay inactive for long periods.',
+                'Avoid repetitive strain on painful joints.',
+                'Don’t ignore worsening swelling or stiffness.',
+                'Avoid heavy lifting without proper support.'
+            ],
+            dietList: [
+                'Eat plenty of colorful vegetables and berries.',
+                'Include omega-3 rich fish and seeds.',
+                'Limit red meat and highly processed foods.',
+                'Choose foods with natural anti-inflammatory benefits.'
+            ]
+        },
+        digestion: {
+            title: 'Digestive Issues',
+            description: 'Support digestion through balanced meals, hydration, and habits that soothe your gut.',
+            doList: [
+                'Eat smaller, frequent meals.',
+                'Drink water throughout the day.',
+                'Eat slowly and chew well.',
+                'Track foods that trigger discomfort.'
+            ],
+            dontList: [
+                'Don’t overeat or rush through meals.',
+                'Avoid fried, greasy, or overly spicy foods.',
+                'Don’t skip meals or stay hungry too long.',
+                'Avoid lying down immediately after eating.'
+            ],
+            dietList: [
+                'Choose whole grains, fruits, and vegetables.',
+                'Include probiotic-rich yogurts and fermented foods.',
+                'Limit caffeine, carbonated drinks, and sugary snacks.',
+                'Enjoy soothing broths, lean protein, and gentle fiber sources.'
+            ]
+        }
+    };
+
+    const problemSelect = document.getElementById('problemSelect');
+    const problemCards = document.getElementById('problemCards');
+
+    function renderProblem(problemKey) {
+        const problem = problems[problemKey];
+        document.getElementById('problemTitle').innerText = problem.title;
+        document.getElementById('problemDescription').innerText = problem.description;
+        document.getElementById('doList').innerHTML = problem.doList.map(item => `<li>${item}</li>`).join('');
+        document.getElementById('dontList').innerHTML = problem.dontList.map(item => `<li>${item}</li>`).join('');
+        document.getElementById('dietList').innerHTML = problem.dietList.map(item => `<li>${item}</li>`).join('');
+        problemSelect.value = problemKey;
+        Array.from(problemCards.children).forEach(card => {
+            card.classList.toggle('active', card.dataset.problem === problemKey);
+        });
+    }
+
+    function createProblemCard(key) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'problem-card';
+        card.dataset.problem = key;
+        card.innerHTML = `
+            <span>${problems[key].title}</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        `;
+        card.addEventListener('click', () => renderProblem(key));
+        return card;
+    }
+
+    Object.keys(problems).forEach(key => problemCards.appendChild(createProblemCard(key)));
+    problemSelect.addEventListener('change', event => renderProblem(event.target.value));
+    renderProblem('diabetes');
+</script>
+</body>
+</html>

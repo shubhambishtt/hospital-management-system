@@ -1,0 +1,102 @@
+.emergency-overlay {
+    min-height: calc(100vh - 80px); /* Subtract header height */
+    background: radial-gradient(circle, #fff, #ffebee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.emergency-card {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    padding: 4rem 3rem;
+    border: 2px solid rgba(220, 53, 69, 0.1);
+}
+
+.icon-pulse {
+    font-size: 5rem;
+    color: var(--danger-color);
+    margin-bottom: 30px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.emergency-card h1 {
+    font-size: 2.5rem;
+    color: var(--danger-color);
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.sos-button {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 15px solid #ffdde1;
+    background: var(--danger-color);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 40px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+}
+
+.sos-button:hover {
+    transform: scale(1.05);
+}
+
+.sos-button.pressing {
+    transform: scale(0.95);
+    background: #bd2130;
+    border-color: #ee5253;
+}
+
+.btn-subtext {
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.hidden { display: none; }
+
+.dispatch-loader {
+    width: 80px;
+    height: 80px;
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--danger-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 40px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.emergency-number {
+    display: block;
+    margin: 15px 0;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.emergency-number i {
+    color: var(--danger-color);
+    margin-right: 10px;
+}

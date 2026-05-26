@@ -1,0 +1,9 @@
+--- mvnw build output (trimmed) ---
+[INFO] Building management 0.0.1-SNAPSHOT
+[INFO] --- compiler:3.15.0:compile (default-compile) @ management ---
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\classes
+[INFO] --- jar:3.3.0:jar (default-jar) @ management ---
+[INFO] Building jar: E:\HOSPITAL MANAGEMENT SYSTEM\backend\target\management-0.0.1-SNAPSHOT.jar
+[INFO] --- spring-boot:3.2.3:repackage (repackage) @ management ---
+[INFO] Replacing main artifact E:\HOSPITAL MANAGEMENT SYSTEM\backend\target\management-0.0.1-SNAPSHOT.jar with repackaged archive
+[INFO] BUILD SUCCESS

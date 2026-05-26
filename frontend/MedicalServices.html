@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="MedicalServices.css">
+</head>
+<body>
+
+<section class="services">
+    <div class="header-banner">
+        <h2>Our Medical Services</h2>
+        <p>Comprehensive healthcare tailored to your needs.</p>
+    </div>
+
+    <div class="service-container">
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-user-doctor"></i>
+            <h3>General Consultation</h3>
+            <p>Expert doctors available for routine checkups and medical advice.</p>
+            <button class="premium-btn" onclick="bookService('General Consultation')">Book Now</button>
+        </div>
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Cardiology</h3>
+            <p>Advanced heart care with modern equipment and specialists.</p>
+            <button class="premium-btn" onclick="bookService('Cardiology')">Book Now</button>
+        </div>
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-x-ray"></i>
+            <h3>Radiology</h3>
+            <p>Accurate imaging services including X-rays, MRI, and CT scans.</p>
+            <button class="premium-btn" onclick="bookService('Radiology')">Book Now</button>
+        </div>
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-flask"></i>
+            <h3>Laboratory</h3>
+            <p>Fast and reliable diagnostic lab tests with accurate results.</p>
+            <button class="premium-btn" onclick="bookService('Laboratory')">Book Now</button>
+        </div>
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-truck-medical"></i>
+            <h3>Emergency</h3>
+            <p>24/7 emergency services with ambulance support.</p>
+            <button class="premium-btn" onclick="location.href='emergency.html'">Request SOS</button>
+        </div>
+
+        <div class="service-card premium-card">
+            <i class="fa-solid fa-stethoscope"></i>
+            <h3>Specialist Care</h3>
+            <p>Consult experienced specialists across multiple departments.</p>
+            <button class="premium-btn" onclick="bookService('Specialist Care')">Book Now</button>
+        </div>
+
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    function bookService(service) {
+        window.location.href = `appointments.html?service=${encodeURIComponent(service)}`;
+    }
+</script>
+
+</body>
+</html>

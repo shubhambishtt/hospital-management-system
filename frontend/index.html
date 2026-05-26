@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GraphiCare Hospital</title>
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<header id="global-header">
+    <a href="#" class="logo">
+        <i class="fa-solid fa-hospital"></i>
+        GraphiCare Hospital
+    </a>
+    <nav class="nav-links">
+        <a href="contactus.html">Contact</a>
+        <a href="emergency.html" style="color: var(--danger-color);"><i class="fa-solid fa-truck-medical"></i> Emergency</a>
+    </nav>
+</header>
+
+    <div class="login-card">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Please enter your credentials to access the hospital portal.</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="username" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" id="loginBtn">Login</button>
+        </form>
+
+        <p class="signup-link">
+            New user? <a href="signup.html">Create An Account</a>
+        </p>
+    </div>
+<script>
+    document.getElementById("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        const loginBtn = document.getElementById("loginBtn");
+        loginBtn.innerText = "Logging in...";
+        loginBtn.disabled = true;
+
+        try {
+            const response = await fetch("http://127.0.0.1:8080/api/auth/login", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: username, password }) // ✅ FIXED
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem("currentUser", username);
+                localStorage.setItem("userId", data.userId);
+                window.location.href = "maininterface.html";
+            } else {
+                const errorMsg = await response.text();
+                alert("Login failed: " + (errorMsg || "Invalid credentials"));
+                loginBtn.innerText = "Login";
+                loginBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Something went wrong. Please ensure the backend is running.');
+            loginBtn.innerText = "Login";
+            loginBtn.disabled = false;
+        }
+    };
+</script>
+</body>
+</html>

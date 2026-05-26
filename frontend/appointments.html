@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="appointments.css">
+</head>
+<body>
+
+<main>
+    <div class="appointment-container">
+        <div class="form-header">
+            <h1>Book an Appointment</h1>
+            <p>Fill in the details below to schedule your visit.</p>
+        </div>
+
+        <form id="appointmentForm">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+            </div>
+
+            <div class="input-row doctor-row">
+                <div class="input-group doctor-group">
+                    <label>Select Doctor</label>
+                    <select id="doctor" required>
+                        <option value="">Choose a specialist</option>
+                        <option>Dr. Rajesh Sharma (Cardiologist)</option>
+                        <option>Dr. Priya Verma (Dermatologist)</option>
+                        <option>Dr. Amit Singh (Neurologist)</option>
+                        <option>Dr. Neha Kapoor (Gynecologist)</option>
+                        <option>Dr. Vikram Patel (Orthopedic)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="input-group">
+                    <label>Preferred Time</label>
+                    <select id="time" required>
+                        <option value="">Select a time slot</option>
+                    </select>
+                    <small id="slotsHint">Choose a date and doctor to see available slots.</small>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Description of Symptoms</label>
+                <textarea id="description" placeholder="Briefly describe your health concern..." rows="4"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <i class="fa-solid fa-calendar-check"></i> Confirm Booking
+            </button>
+        </form>
+    </div>
+</main>
+
+<script src="shared.js"></script>
+<script>
+    // Prefill email if logged in
+    const currentUser = localStorage.getItem("currentUser");
+    if (currentUser) {
+        document.getElementById("email").value = currentUser;
+    }
+
+    // Pre-fill service/package from URL
+    const service = getQueryParam('service');
+    const pkg = getQueryParam('package');
+    const dept = getQueryParam('dept');
+    const doctorSelect = document.getElementById("doctor");
+    const doctorGroup = document.querySelector('.doctor-group');
+    const doctorRow = document.querySelector('.doctor-row');
+    let packageDoctor = null;
+
+    if (service) {
+        // Find option that contains the service name or specialization
+        const serviceLower = service.toLowerCase();
+        for (let i = 0; i < doctorSelect.options.length; i++) {
+            const optionText = doctorSelect.options[i].text.toLowerCase();
+            if (optionText.includes(serviceLower)) {
+                doctorSelect.selectedIndex = i;
+                break;
+            }
+        }
+        // If it's a package or counseling session, mention it in description
+        if (dept === 'Counseling' || pkg) {
+             document.getElementById("description").value = `Interested in: ${service || pkg}`;
+        }
+    } else if (pkg) {
+        document.getElementById("description").value = "Interested in: " + pkg;
+    }
+
+    if (pkg || dept === 'Counseling' || dept === 'Mental Health' || dept === 'MentalHealth') {
+        // For health checkup packages, counseling, and mental health services,
+        // doctor selection is not needed.
+        packageDoctor = pkg ? `${pkg} Package` : dept;
+        if (doctorRow) doctorRow.style.display = 'none';
+        document.getElementById("description").value = pkg ? `Health package selected: ${pkg}` : `Service selected: ${dept}`;
+    }
+
+    // Set min date to today
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    const timeSelect = document.getElementById('time');
+    const slotsHint = document.getElementById('slotsHint');
+
+    async function loadSlots() {
+        const doctor = packageDoctor || document.getElementById('doctor').value;
+        const date = document.getElementById('date').value;
+        timeSelect.innerHTML = '<option value="">Loading…</option>';
+        if (!doctor || !date) {
+            timeSelect.innerHTML = '<option value="">Select a date' + (packageDoctor ? '' : ' and doctor') + '</option>';
+            slotsHint.textContent = `Choose a date${packageDoctor ? '' : ' and doctor'} to see available slots.`;
+            return;
+        }
+        try {
+            const res = await fetch(`${CONFIG.BACKEND_URL}/api/appointments/slots?doctor=${encodeURIComponent(doctor)}&date=${encodeURIComponent(date)}`);
+            if (!res.ok) throw new Error('Failed to load slots');
+            const slots = await res.json();
+            if (!Array.isArray(slots) || slots.length === 0) {
+                timeSelect.innerHTML = '<option value="">No slots available</option>';
+                slotsHint.textContent = 'No available slots for selected date.';
+                return;
+            }
+            timeSelect.innerHTML = '<option value="">Select a time slot</option>' + slots.map(s => `<option value="${s}">${s}</option>`).join('');
+            slotsHint.textContent = `${slots.length} slot(s) available.`;
+        } catch (err) {
+            console.error(err);
+            timeSelect.innerHTML = '<option value="">Error loading slots</option>';
+            slotsHint.textContent = 'Could not load slots. Is the backend running?';
+        }
+    }
+
+    // Load slots when doctor or date changes
+    document.getElementById('doctor').addEventListener('change', loadSlots);
+    document.getElementById('date').addEventListener('change', loadSlots);
+
+    document.getElementById("appointmentForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+        submitBtn.disabled = true;
+
+        const data = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            phoneNumber: document.getElementById("phoneNumber").value,
+            doctor: packageDoctor || document.getElementById("doctor").value,
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            description: document.getElementById("description").value
+        };
+
+        try {
+            const response = await fetch(`${CONFIG.BACKEND_URL}/api/appointments/book`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('Success! Your appointment is scheduled.');
+                window.location.href = "checkappointment.html";
+            } else {
+                alert('Failed to book appointment. Please try again.');
+                submitBtn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Confirm Booking';
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Backend error. Is the server running?');
+            submitBtn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Confirm Booking';
+            submitBtn.disabled = false;
+        }
+    };
+</script>
+
+</body>
+</html>

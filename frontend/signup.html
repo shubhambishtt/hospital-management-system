@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Hospital Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+ <header>
+    <div id="navbar">
+        <div id="heading">Create Your Account</div>
+        <div id="contact">
+            <a href="index.html">Login</a>
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </div>
+ </header>
+
+ <main>
+    <div id="informationform2">
+        <h2 class="form-title">Join GraphiCare Hospital</h2>
+
+        <div class="input-group">
+            <p><i class="fa-solid fa-user"></i> First Name</p>
+            <input type="text" id="firstName" placeholder="Enter First Name" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-user"></i> Last Name</p>
+            <input type="text" id="lastName" placeholder="Enter Last Name" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-calendar"></i> Date of Birth</p>
+            <input type="date" id="dobInput" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-heart"></i> Marital Status</p>
+            <select id="maritalStatus" required>
+                <option value="">Select Status</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-envelope"></i> Email Address</p>
+            <input type="email" id="email" placeholder="Enter Email Address" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-lock"></i> Password</p>
+            <input type="password" id="password" placeholder="Create Password" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-phone"></i> Contact Number</p>
+            <input type="tel" id="contactNumber" placeholder="Enter Contact Number" required>
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-map-location-dot"></i> State</p>
+            <input type="text" id="stateInput" placeholder="Enter State">
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-city"></i> District</p>
+            <input type="text" id="districtInput" placeholder="Enter District">
+        </div>
+        <div class="input-group">
+            <p><i class="fa-solid fa-envelope-open-text"></i> Pincode</p>
+            <input type="text" id="pincodeInput" placeholder="Enter Pincode">
+        </div>
+
+        <div id="genderButtons">
+            <p><i class="fa-solid fa-venus-mars"></i> Select Gender</p>
+            <div class="gender-container">
+                <div>
+                    <input type="radio" name="gender" id="male" value="Male">
+                    <label for="male" class="gender-btn">Male</label>
+                </div>
+                <div>
+                    <input type="radio" name="gender" id="female" value="Female">
+                    <label for="female" class="gender-btn">Female</label>
+                </div>
+                <div>
+                    <input type="radio" name="gender" id="other" value="Other">
+                    <label for="other" class="gender-btn">Other</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="submit">
+            <button id="submitBtn">Register Now</button>
+        </div>
+    </div>
+ </main>
+
+<script src="shared.js"></script>
+<script>
+document.getElementById("submitBtn").onclick = async (e) => {
+    e.preventDefault();
+    
+    const btn = document.getElementById("submitBtn");
+    const originalText = btn.innerText;
+    btn.innerText = "Registering...";
+    btn.disabled = true;
+
+    const data = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        dob: document.getElementById('dobInput').value,
+        maritalStatus: document.getElementById('maritalStatus').value,
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        contactNumber: document.getElementById('contactNumber').value.trim(),
+        state: document.getElementById('stateInput').value.trim(),
+        district: document.getElementById('districtInput').value.trim(),
+        pincode: document.getElementById('pincodeInput').value.trim(),
+        gender: document.querySelector('input[name="gender"]:checked')?.value
+    };
+
+    if (!data.email || !data.password || !data.firstName) {
+        alert("Please fill all required fields!");
+        btn.innerText = originalText;
+        btn.disabled = false;
+        return;
+    }
+
+    try {
+        const response = await fetch(`${CONFIG.BACKEND_URL}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            alert('✅ Registration successful!');
+            window.location.href = "login.html";
+        } else {
+            const err = await response.text();
+            alert('❌ Registration failed: ' + err);
+        }
+    } catch (error) {
+        console.error(error);
+        alert('❌ Cannot connect to backend');
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+};
+</script>
+
+</body>
+</html>

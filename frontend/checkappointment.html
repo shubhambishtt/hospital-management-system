@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Appointments - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="checkappointment.css">
+    <script src="shared.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fa-solid fa-calendar-check"></i> Your Appointments</h1>
+        <p class="subtitle">Track your medical visits and provide feedback.</p>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterAppointments('ALL')">All</button>
+        <button class="filter-btn" onclick="filterAppointments('SCHEDULED')">Scheduled</button>
+        <button class="filter-btn" onclick="filterAppointments('UPCOMING')">Upcoming</button>
+        <button class="filter-btn" onclick="filterAppointments('COMPLETED')">Completed</button>
+    </div>
+
+    <div id="appointmentsList" class="appointments-grid">
+        <!-- Dynamic content goes here -->
+        <div class="loader">Loading your appointments...</div>
+    </div>
+</div>
+
+<!-- Review Modal -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Submit Your Review</h2>
+        <p>How was your experience with the doctor?</p>
+        <div class="rating-stars">
+            <i class="fa-star fa-regular" onclick="setRating(1)"></i>
+            <i class="fa-star fa-regular" onclick="setRating(2)"></i>
+            <i class="fa-star fa-regular" onclick="setRating(3)"></i>
+            <i class="fa-star fa-regular" onclick="setRating(4)"></i>
+            <i class="fa-star fa-regular" onclick="setRating(5)"></i>
+        </div>
+        <textarea id="reviewComment" placeholder="Share your feedback..."></textarea>
+        <button class="submit-review-btn" onclick="submitReview()">Submit Review</button>
+    </div>
+</div>
+
+<script>
+    let allAppointments = [];
+    let currentRating = 0;
+    let appointmentToReview = null;
+
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+        alert("Please login first.");
+        window.location.href = "index.html";
+    }
+
+    async function fetchAppointments() {
+        try {
+            const response = await fetch(`${CONFIG.BACKEND_URL}/api/appointments/list/${currentUser}`);
+            if (response.ok) {
+                allAppointments = await response.json();
+                renderAppointments(allAppointments);
+            } else {
+                document.getElementById('appointmentsList').innerHTML = '<p class="error">No appointments found.</p>';
+            }
+        } catch (error) {
+            console.error("Error fetching appointments:", error);
+            document.getElementById('appointmentsList').innerHTML = '<p class="error">Unable to load appointments. Is the backend running?</p>';
+        }
+    }
+
+    function renderAppointments(appointments) {
+        const list = document.getElementById('appointmentsList');
+        if (appointments.length === 0) {
+            list.innerHTML = '<div class="no-data">No appointments found for this category.</div>';
+            return;
+        }
+
+        list.innerHTML = appointments.map(app => `
+            <div class="appointment-card status-${app.status.toLowerCase()}">
+                <div class="card-header">
+                    <span class="status-badge">${app.status}</span>
+                    <span class="date"><i class="fa-solid fa-calendar"></i> ${app.date}</span>
+                </div>
+                <div class="card-body">
+                    <h3>${app.doctor}</h3>
+                    <p class="time"><i class="fa-solid fa-clock"></i> ${app.time}</p>
+                    <p class="description">${app.description || 'No description provided.'}</p>
+                </div>
+                <div class="card-footer">
+                    ${app.status === 'COMPLETED' ? 
+                        `<button class="review-btn" onclick="openReviewModal('${app.id}')">
+                            <i class="fa-solid fa-star"></i> Review Visit
+                        </button>` : 
+                        `<span class="info">Full Name: ${app.fullName}</span>`
+                    }
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterAppointments(status) {
+        // Toggle active class on buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.innerText.toUpperCase() === status || (status === 'APPROVED' && btn.innerText === 'Upcoming')) {
+                btn.classList.add('active');
+            }
+        });
+
+        if (status === 'ALL') {
+            renderAppointments(allAppointments);
+        } else {
+            const filtered = allAppointments.filter(app => app.status === status);
+            renderAppointments(filtered);
+        }
+    }
+
+    // Status updates are disabled in this deployment; patients can only schedule appointments.
+    function updateStatus() {
+        alert('Status updates are not available. Appointments are scheduled directly by patients.');
+    }
+
+    // Review Modal Logic
+    function openReviewModal(appId) {
+        appointmentToReview = appId;
+        document.getElementById('reviewModal').style.display = 'block';
+        setRating(0); // Reset
+    }
+
+    function closeModal() {
+        document.getElementById('reviewModal').style.display = 'none';
+        appointmentToReview = null;
+    }
+
+    function setRating(rating) {
+        currentRating = rating;
+        const stars = document.querySelectorAll('.rating-stars i');
+        stars.forEach((star, index) => {
+            if (index < rating) {
+                star.classList.remove('fa-regular');
+                star.classList.add('fa-solid');
+            } else {
+                star.classList.remove('fa-solid');
+                star.classList.add('fa-regular');
+            }
+        });
+    }
+
+    async function submitReview() {
+        const comment = document.getElementById('reviewComment').value;
+        if (currentRating === 0) {
+            alert("Please select a rating.");
+            return;
+        }
+
+        const reviewData = {
+            appointmentId: appointmentToReview,
+            email: currentUser,
+            rating: currentRating,
+            comment: comment
+        };
+
+        try {
+            const response = await fetch(`${CONFIG.NODE_URL}/api/contact`, { // Re-using Node service for simple demo review
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reviewData)
+            });
+            if (response.ok) {
+                alert("Thank you for your review!");
+                closeModal();
+                fetchAppointments();
+            }
+        } catch (error) {
+            alert("Failed to submit review.");
+        }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('reviewModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+
+    // Initial load
+    fetchAppointments();
+</script>
+
+</body>
+</html>

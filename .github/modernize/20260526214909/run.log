@@ -1,0 +1,5 @@
+--- backend startup excerpt ---
+Started HospitalApplication v0.0.1-SNAPSHOT using Java 26 with PID 15092
+Tomcat initialized with port 8080 (http)
+H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/testdb'
+Tomcat started on port 8080 (http) with context path ''

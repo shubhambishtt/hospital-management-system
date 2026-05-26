@@ -1,0 +1,82 @@
+.contact {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.header-banner {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header-banner h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.contact-info {
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    width: 40px;
+    height: 40px;
+    background: #f0f7ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-item h4 {
+    font-size: 1rem;
+    color: #333;
+}
+
+.info-item p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.contact-form {
+    padding: 3rem;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    .input-row { grid-template-columns: 1fr; }
+}

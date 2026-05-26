@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GraphiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="contactus.css">
+</head>
+<body>
+
+<section class="contact">
+    <div class="header-banner">
+        <h2>Get in Touch</h2>
+        <p>Our team is here to help with any inquiries or feedback.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Contact Info -->
+        <div class="contact-info premium-card">
+            <h3>Contact Information</h3>
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p>info.geims@geu.ac.in</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Phone</h4>
+                    <p>+91 98765 43210</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Location</h4>
+                    <p>Graphic Era Hospital, Dehradun, India</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form premium-card">
+            <form id="contactForm">
+                <div class="input-row">
+                    <input type="text" id="name" class="input-field" placeholder="Your Name" required>
+                    <input type="email" id="email" class="input-field" placeholder="Your Email" required>
+                </div>
+                <input type="text" id="subject" class="input-field" placeholder="Subject" required>
+                <textarea id="message" class="input-field" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" id="sendBtn" class="premium-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+    document.getElementById("contactForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const sendBtn = document.getElementById("sendBtn");
+        sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+        sendBtn.disabled = true;
+
+        const data = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+            createdAt: new Date().toISOString()
+        };
+
+        try {
+            const response = await fetch(`${CONFIG.NODE_URL}/api/contact`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                const resData = await response.json();
+                alert(resData.message || "Thank you! Your message has been received.");
+                document.getElementById("contactForm").reset();
+            } else {
+                const errData = await response.json();
+                alert("Error: " + (errData.error || "Failed to send message."));
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Backend error. Please try again later.");
+        } finally {
+            sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+            sendBtn.disabled = false;
+        }
+    };
+</script>
+
+</body>
+</html>

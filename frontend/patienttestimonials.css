@@ -1,0 +1,259 @@
+:root {
+    --primary-color: #2A7FFF;
+    --text-color: #444;
+    --bg-color: #f8faff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    padding: 20px;
+}
+
+.nav-header {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.nav-header a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.nav-header a:hover {
+    transform: translateX(-5px);
+}
+
+.testimonials {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.header-content p {
+    color: #777;
+    margin-bottom: 50px;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.testimonial {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: left;
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.testimonial:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(42, 127, 255, 0.1);
+}
+
+.rating {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.message {
+    font-style: italic;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile h4 {
+    font-size: 1.1rem;
+    color: #333;
+    text-transform: capitalize;
+}
+
+.profile span {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.loader, .error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    color: #666;
+}
+
+.comment-section {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 20px;
+}
+
+.comment-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 18px 45px rgba(0, 49, 128, 0.08);
+}
+
+.comment-header h2 {
+    font-size: 2rem;
+    color: #1f538d;
+    margin-bottom: 10px;
+}
+
+.comment-header p {
+    color: #5a6d89;
+    margin-bottom: 25px;
+    line-height: 1.65;
+}
+
+#testimonialForm {
+    display: grid;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    gap: 10px;
+    text-align: left;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #31435a;
+}
+
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    border: 1px solid #d6e1f5;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: #333;
+    background: #f8faff;
+    transition: border-color 0.2s ease;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#testimonialForm button {
+    width: fit-content;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#testimonialForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(42, 127, 255, 0.18);
+}
+
+.comment-message {
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+.comment-message.success {
+    color: #1f7a3c;
+}
+
+.comment-message.error {
+    color: #b33a3a;
+}
+
+.patient-tips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.tip-block {
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: #f4f8ff;
+}
+
+.do-block {
+    border: 1px solid rgba(42, 127, 255, 0.15);
+}
+
+.dont-block {
+    border: 1px solid rgba(255, 84, 84, 0.15);
+    background: #fff5f5;
+}
+
+.tip-block h5 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #24374d;
+}
+
+.tip-block ul {
+    list-style: disc inside;
+    color: #4e6074;
+    line-height: 1.8;
+}
+
+.tip-block li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 800px) {
+    .patient-tips {
+        grid-template-columns: 1fr;
+    }
+}
